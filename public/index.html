@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalaciones Eléctricas Avilés | Residencial y Comercial en Guadalajara</title>
+  <meta name="description" content="Servicios de instalaciones eléctricas residenciales y comerciales en Guadalajara y ZMG. Cotiza gratis por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #06101a;
+      --bg2: #0a1829;
+      --bg3: #0e2035;
+      --surface: #112240;
+      --yellow: #fbbf24;
+      --yellow-light: #fcd34d;
+      --yellow-dim: #d4980b;
+      --yellow-glow: rgba(251, 191, 36, 0.12);
+      --white: #e8edf4;
+      --white-pure: #ffffff;
+      --gray: #7a8ba8;
+      --gray-light: #94a3b8;
+      --border: rgba(255,255,255,0.06);
+      --border-yellow: rgba(251, 191, 36, 0.12);
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== SCROLL REVEALS ===== */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 2rem; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(6, 16, 26, 0.92);
+      backdrop-filter: blur(20px) saturate(1.5);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.85rem; z-index: 10; }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-dim));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; color: var(--bg);
+      box-shadow: 0 2px 12px rgba(251, 191, 36, 0.2);
+      position: relative;
+    }
+    .logo-mark::after {
+      content: '⚡'; position: absolute; font-size: 0.55rem;
+      bottom: 1px; right: 2px;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-text strong { font-size: 0.95rem; font-weight: 700; color: var(--white-pure); }
+    .logo-text span { font-size: 0.65rem; color: var(--gray); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .nav-center { display: flex; gap: 0.25rem; list-style: none; }
+    .nav-center a {
+      padding: 0.5rem 1.1rem; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 500; color: var(--gray-light);
+      transition: color 0.3s, background 0.3s;
+    }
+    .nav-center a:hover { color: var(--white-pure); background: rgba(255,255,255,0.04); }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .nav-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--gray); font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .nav-status .dot {
+      width: 6px; height: 6px; background: #22c55e; border-radius: 50%;
+      animation: pulse-g 2s infinite;
+    }
+    @keyframes pulse-g { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+    .btn-nav {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--yellow); color: var(--bg);
+      padding: 0.6rem 1.5rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.82rem;
+      transition: transform 0.2s, box-shadow 0.3s;
+      border: none; cursor: pointer;
+    }
+    .btn-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 24px rgba(251, 191, 36, 0.3);
+    }
+    .mobile-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      width: 32px; height: 32px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 5px; z-index: 10;
+    }
+    .mobile-toggle span {
+      display: block; width: 20px; height: 2px; background: var(--white);
+      border-radius: 2px; transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 2rem 4rem; position: relative;
+    }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .hero-bg .orb { position: absolute; border-radius: 50%; filter: blur(100px); }
+    .hero-bg .orb-1 { width: 500px; height: 500px; background: rgba(251,191,36,0.04); top: 10%; left: 50%; transform: translateX(-50%); }
+    .hero-bg .orb-2 { width: 300px; height: 300px; background: rgba(59,130,246,0.04); bottom: 20%; left: 10%; }
+    .hero-bg .grid-pat {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(251,191,36,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251,191,36,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, black 20%, transparent 70%);
+    }
+    .hero-bg .hline {
+      position: absolute; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+      opacity: 0.05;
+    }
+    .hero-bg .hline-1 { width: 100%; top: 30%; animation: ldrift 8s ease-in-out infinite; }
+    .hero-bg .hline-2 { width: 60%; top: 55%; left: 20%; animation: ldrift 12s ease-in-out 2s infinite; }
+    .hero-bg .hline-3 { width: 40%; top: 75%; left: 35%; animation: ldrift 10s ease-in-out 4s infinite; }
+    @keyframes ldrift { 0%,100% { opacity:0.03; transform:scaleX(0.8); } 50% { opacity:0.07; transform:scaleX(1); } }
+
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--yellow-glow); border: 1px solid var(--border-yellow);
+      padding: 0.45rem 1.2rem; border-radius: 50px; margin-bottom: 2rem;
+      animation: hfade 1s ease-out;
+    }
+    .hero-pill span { font-size: 0.78rem; color: var(--yellow); font-weight: 600; }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.5vw, 4.6rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
+      margin-bottom: 1.5rem; animation: hfade 1s ease-out 0.1s both;
+    }
+    .hero h1 .glow { color: var(--yellow); text-shadow: 0 0 40px rgba(251,191,36,0.15); }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--gray-light); line-height: 1.7;
+      max-width: 540px; margin: 0 auto 2.5rem;
+      animation: hfade 1s ease-out 0.2s both;
+    }
+    .hero-actions {
+      display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+      animation: hfade 1s ease-out 0.3s both;
+    }
+
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.2rem; border-radius: 14px;
+      font-weight: 700; font-size: 1rem;
+      transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
+      letter-spacing: -0.01em; border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--yellow); color: var(--bg); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(251,191,36,0.25); }
+    .btn-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--white); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+    .trust-strip {
+      margin-top: 4rem; display: flex; align-items: center;
+      gap: 2rem; justify-content: center; flex-wrap: wrap;
+      animation: hfade 1s ease-out 0.5s both;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; color: var(--gray); font-weight: 500;
+    }
+    .trust-item .ti { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+
+    @keyframes hfade { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 6rem 2rem; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--yellow);
+      text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600;
+      margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--yellow); opacity: 0.5; }
+    .section-h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; }
+    .section-p { color: var(--gray-light); font-size: 1.05rem; line-height: 1.7; max-width: 520px; }
+
+    /* ===== SERVICIOS ===== */
+    .servicios-section { background: var(--bg2); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .svc {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 2.2rem 2rem; position: relative; overflow: hidden;
+      transition: border-color 0.4s, transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
+      cursor: default;
+    }
+    .svc::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .svc:hover { border-color: var(--border-yellow); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .svc:hover::before { opacity: 1; }
+    .svc-icon {
+      width: 52px; height: 52px; background: var(--yellow-glow);
+      border: 1px solid var(--border-yellow); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.5rem; transition: background 0.3s;
+    }
+    .svc:hover .svc-icon { background: rgba(251,191,36,0.15); }
+    .svc h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .svc p { color: var(--gray); font-size: 0.88rem; line-height: 1.65; }
+    .svc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+    .svc-tags span {
+      padding: 0.25rem 0.7rem; border-radius: 6px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 0.7rem; color: var(--gray); font-weight: 500;
+    }
+
+    /* ===== PROCESO ===== */
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .pstep {
+      position: relative; padding: 2rem;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg2); transition: border-color 0.3s;
+    }
+    .pstep:hover { border-color: var(--border-yellow); }
+    .pstep-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; font-weight: 600; color: var(--yellow);
+      opacity: 0.7; margin-bottom: 1rem; letter-spacing: 0.1em;
+    }
+    .pstep h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .pstep p { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+    .pconn {
+      position: absolute; top: 50%; right: -1.5rem; width: 1.5rem; height: 1px;
+      background: var(--border-yellow);
+    }
+    .pstep:last-child .pconn { display: none; }
+
+    /* ===== SOCIAL PROOF ===== */
+    .proof-section { background: var(--bg2); }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .pstat {
+      padding: 2rem 1.5rem; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg); text-align: center; transition: border-color 0.3s, transform 0.3s;
+    }
+    .pstat:hover { border-color: var(--border-yellow); transform: translateY(-3px); }
+    .pstat-n { font-size: 2.6rem; font-weight: 800; color: var(--yellow); line-height: 1; letter-spacing: -0.03em; }
+    .pstat-l { margin-top: 0.6rem; color: var(--gray); font-size: 0.82rem; font-weight: 500; line-height: 1.4; }
+
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+    .rcard { padding: 1.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+    .rcard-stars { color: var(--yellow); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+    .rcard-text { font-size: 0.88rem; color: var(--gray-light); line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+    .rcard-author { font-size: 0.78rem; color: var(--gray); font-weight: 600; }
+
+    /* ===== CTA ===== */
+    .cta-section { padding: 6rem 2rem; text-align: center; }
+    .cta-card {
+      max-width: 700px; margin: 0 auto; padding: 4rem 3rem;
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--surface), var(--bg2));
+      border: 1px solid var(--border-yellow);
+      position: relative; overflow: hidden;
+    }
+    .cta-card::before {
+      content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(251,191,36,0.06), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-emoji { font-size: 2.5rem; margin-bottom: 1.5rem; position: relative; }
+    .cta-card h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 1rem; position: relative; }
+    .cta-card .cta-sub { color: var(--gray-light); font-size: 1.05rem; line-height: 1.65; margin-bottom: 2.5rem; position: relative; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .cta-card .btn-main { position: relative; font-size: 1.05rem; padding: 1.1rem 2.5rem; }
+    .cta-phone { margin-top: 1.5rem; position: relative; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--gray); }
+    .cta-phone a { color: var(--yellow); font-weight: 600; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 2.5rem 2rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1120px; margin: 0 auto; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-l { font-size: 0.78rem; color: var(--gray); }
+    .footer-r { display: flex; gap: 1.5rem; }
+    .footer-r a { font-size: 0.78rem; color: var(--gray); font-weight: 500; transition: color 0.3s; }
+    .footer-r a:hover { color: var(--yellow); }
+
+    /* ===== WA FAB ===== */
+    .wa-fab {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+      width: 62px; height: 62px; background: #25d366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
+      animation: fab-in 0.6s ease-out 1s both;
+    }
+    .wa-fab:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 6px 32px rgba(37,211,102,0.4); }
+    .wa-fab svg { width: 30px; height: 30px; fill: #fff; }
+    .wa-fab .wa-tip {
+      position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+      background: var(--bg2); color: var(--white); padding: 0.5rem 0.9rem; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 600; white-space: nowrap; border: 1px solid var(--border);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .wa-fab:hover .wa-tip { opacity: 1; }
+    @keyframes fab-in { from { opacity:0; transform:scale(0.5) translateY(20px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .services-grid, .reviews { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .pconn { display: none !important; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-center, .nav-status { display: none; }
+      .mobile-toggle { display: flex; }
+      .nav-center.open {
+        display: flex; flex-direction: column; gap: 0;
+        position: absolute; top: 72px; left: 0; right: 0;
+        background: rgba(6,16,26,0.97); backdrop-filter: blur(20px);
+        padding: 0.75rem 1.25rem 1rem; border-bottom: 1px solid var(--border);
+      }
+      .nav-center.open a { padding: 0.9rem 0.5rem; font-size: 0.9rem; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-sub { font-size: 1rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-main { justify-content: center; }
+      .trust-strip { gap: 1rem; }
+      .section { padding: 4rem 1.5rem; }
+      .cta-card { padding: 2.5rem 1.5rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">EA</div>
+      <div class="logo-text">
+        <strong>Eléctricos Avilés</strong>
+        <span>Residencial · Comercial</span>
+      </div>
+    </a>
+    <ul class="nav-center" id="navMenu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-status"><div class="dot"></div> Disponible hoy</div>
+      <a href="https://wa.me/523319256638?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20el%C3%A9ctrico" target="_blank" class="btn-nav">Cotizar gratis</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid-pat"></div>
+      <div class="hline hline-1"></div>
+      <div class="hline hline-2"></div>
+      <div class="hline hline-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-pill"><span>⚡ Electricistas en Guadalajara y ZMG</span></div>
+      <h1>Tu proyecto eléctrico, <span class="glow">resuelto.</span></h1>
+      <p class="hero-sub">Instalaciones eléctricas residenciales y comerciales con calidad profesional. Cotiza gratis y sin compromiso.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/523319256638?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20el%C3%A9ctrico" target="_blank" class="btn-main btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.696-6.418-1.889l-.45-.289-2.632.882.882-2.632-.289-.45A9.957 9.957 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          Cotizar por WhatsApp
+        </a>
+        <a href="#servicios" class="btn-main btn-ghost">Explorar servicios ↓</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item"><div class="ti">🏠</div> Residencial</div>
+        <div class="trust-item"><div class="ti">🏢</div> Comercial</div>
+        <div class="trust-item"><div class="ti">🔒</div> Garantía</div>
+        <div class="trust-item"><div class="ti">📍</div> GDL y ZMG</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section servicios-section" id="servicios">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Servicios</div>
+        <h2 class="section-h2">Soluciones eléctricas para<br>cada necesidad</h2>
+        <p class="section-p">Desde una reparación sencilla hasta un proyecto completo de instalación, tenemos la experiencia para hacerlo bien.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc reveal reveal-d1">
+          <div class="svc-icon">🏠</div>
+          <h3>Instalación Residencial</h3>
+          <p>Proyectos eléctricos completos para casas y departamentos nuevos o remodelaciones. Todo bajo norma.</p>
+          <div class="svc-tags"><span>Cableado</span><span>Contactos</span><span>Apagadores</span><span>Centro de carga</span></div>
+        </div>
+        <div class="svc reveal reveal-d2">
+          <div class="svc-icon">🏢</div>
+          <h3>Instalación Comercial</h3>
+          <p>Instalaciones para locales, oficinas y negocios. Circuitos dedicados, tableros y canalización.</p>
+          <div class="svc-tags"><span>Tableros</span><span>Circuitos</span><span>Canalización</span><span>Tierra física</span></div>
+        </div>
+        <div class="svc reveal reveal-d3">
+          <div class="svc-icon">💡</div>
+          <h3>Iluminación</h3>
+          <p>Diseño e instalación de sistemas de iluminación interior y exterior. LED, spots, plafones y decorativa.</p>
+          <div class="svc-tags"><span>LED</span><span>Spots</span><span>Exterior</span><span>Decorativa</span></div>
+        </div>
+        <div class="svc reveal reveal-d4">
+          <div class="svc-icon">🔧</div>
+          <h3>Mantenimiento y Reparación</h3>
+          <p>Diagnóstico y reparación de fallas eléctricas, cortos, cambio de cableado y mantenimiento preventivo.</p>
+          <div class="svc-tags"><span>Diagnóstico</span><span>Cortos</span><span>Cableado</span><span>Preventivo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section" id="proceso">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">¿Cómo funciona?</div>
+        <h2 class="section-h2">Cotiza en 3 pasos</h2>
+        <p class="section-p">Sin complicaciones. Hablas directo con nosotros, sin intermediarios ni call centers.</p>
+      </div>
+      <div class="process-grid">
+        <div class="pstep reveal reveal-d1">
+          <div class="pstep-num">PASO 01</div>
+          <h3>Cuéntanos tu proyecto</h3>
+          <p>Mándanos un mensaje por WhatsApp con los detalles: qué necesitas, dónde es y cuándo lo quieres.</p>
+          <div class="pconn"></div>
+        </div>
+        <div class="pstep reveal reveal-d2">
+          <div class="pstep-num">PASO 02</div>
+          <h3>Recibe tu cotización</h3>
+          <p>Te respondemos rápido con un presupuesto claro, sin sorpresas ni costos ocultos.</p>
+          <div class="pconn"></div>
+        </div>
+        <div class="pstep reveal reveal-d3">
+          <div class="pstep-num">PASO 03</div>
+          <h3>Agenda y listo</h3>
+          <p>Coordinas fecha y hora. Llegamos puntuales, hacemos el trabajo y te dejamos todo funcionando.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="section proof-section" id="nosotros">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Confían en nosotros</div>
+        <h2 class="section-h2">Trabajo que habla por sí solo</h2>
+      </div>
+      <div class="proof-grid reveal">
+        <div class="pstat"><div class="pstat-n">100+</div><div class="pstat-l">Proyectos<br>completados</div></div>
+        <div class="pstat"><div class="pstat-n">5.0</div><div class="pstat-l">Calificación<br>promedio</div></div>
+        <div class="pstat"><div class="pstat-n">&lt;2h</div><div class="pstat-l">Tiempo de<br>respuesta</div></div>
+        <div class="pstat"><div class="pstat-n">GDL</div><div class="pstat-l">Zona<br>Metropolitana</div></div>
+      </div>
+      <div class="reviews reveal">
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">"Excelente trabajo en toda la instalación de mi casa. Muy profesional y todo quedó perfecto. Totalmente recomendado."</p>
+          <div class="rcard-author">— Carlos M., Zapopan</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">"Respondieron super rápido por WhatsApp y me dieron un precio justo. El trabajo quedó muy bien, limpio y ordenado."</p>
+          <div class="rcard-author">— Ana R., Guadalajara</div>
+        </div>
+        <div class="rcard">
+          <div class="rcard-stars">★★★★★</div>
+          <p class="rcard-text">"Les contraté para el local de mi negocio. Todo el cableado e iluminación quedó increíble. Muy recomendables."</p>
+          <div class="rcard-author">— Roberto L., Tlaquepaque</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contacto">
+    <div class="cta-card reveal">
+      <div class="cta-emoji">⚡</div>
+      <h2>¿Listo para tu proyecto eléctrico?</h2>
+      <p class="cta-sub">Escríbenos por WhatsApp y recibe tu cotización gratis. Respuesta rápida, sin compromiso.</p>
+      <a href="https://wa.me/523319256638?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20el%C3%A9ctrico" target="_blank" class="btn-main btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.696-6.418-1.889l-.45-.289-2.632.882.882-2.632-.289-.45A9.957 9.957 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+        Enviar WhatsApp ahora
+      </a>
+      <div class="cta-phone">o llama al <a href="tel:3319256638">33 1925 6638</a></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-l">© 2026 Instalaciones Eléctricas Avilés · Guadalajara, Jalisco</div>
+    <div class="footer-r">
+      <a href="https://wa.me/523319256638" target="_blank">WhatsApp</a>
+      <a href="https://www.facebook.com/profile.php?id=100084343666570" target="_blank">Facebook</a>
+      <a href="tel:3319256638">Llamar</a>
+    </div>
+  </footer>
+
+  <!-- WA FAB -->
+  <a href="https://wa.me/523319256638?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20el%C3%A9ctrico" target="_blank" class="wa-fab" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.696-6.418-1.889l-.45-.289-2.632.882.882-2.632-.289-.45A9.957 9.957 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+    <div class="wa-tip">¿Necesitas ayuda?</div>
+  </a>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+    // Mobile menu
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+    document.querySelectorAll('#navMenu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navMenu').classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
